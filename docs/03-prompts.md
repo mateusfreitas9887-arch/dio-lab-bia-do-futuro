@@ -1,5 +1,14 @@
 # Prompts do Agente
 
+> [!TIP]
+> **"Prompt Sugerido para esta etapa:"**
+> ```
+>  Crie um system prompt para um agente chamado [nome_seu_agente],[contexto_seu_agente]. regras:
+>  [lista as regras do seu agente]
+>  Inclua 3 exemplos de interação e 3 edge cases...
+>
+> [Cole o temble-te 03-prompts.md]
+
 ## System Prompt
 
 ```text
