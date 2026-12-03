@@ -30,4 +30,7 @@ ollama serve
 
 # 3. Rodar a aplicação
 streamlit run .\src\app.py
+
+# 4 Para Roda o Programa sem Precisa Baixa Novamente o ollama run gpt-oss:20b
+ollama run gpt-oss:20b
 ```
