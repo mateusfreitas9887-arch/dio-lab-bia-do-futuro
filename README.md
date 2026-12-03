@@ -1,149 +1,112 @@
-# 🤖 Agente Financeiro Inteligente com IA Generativa
+Aqui está uma proposta de `README.md` limpa, direta e profissional, refletindo tanto a estrutura de pastas do seu repositório (`dados`, `docs`, `src`, `ativos`) quanto o propósito e a arquitetura do **Edu**.
 
-## Contexto
+Você pode copiar o código abaixo e substituir o conteúdo do seu `README.md` atual:
 
-Os assistentes virtuais no setor financeiro estão evoluindo de simples chatbots reativos para **agentes inteligentes e proativos**. Neste desafio, você vai idealizar e prototipar um agente financeiro que utiliza IA Generativa para:
+```markdown
+# 🎓 Edu — Educador Financeiro Inteligente
 
-- **Antecipar necessidades** ao invés de apenas responder perguntas
-- **Personalizar** sugestões com base no contexto de cada cliente
-- **Cocriar soluções** financeiras de forma consultiva
-- **Garantir segurança** e confiabilidade nas respostas (anti-alucinação)
+O **Edu** é um agente virtual de educação financeira desenvolvido com **IA Generativa** e **Python**. Diferente de chatbots tradicionais que apenas respondem dúvidas genéricas, o Edu atua de forma consultiva e proativa para ajudar usuários a compreender conceitos de finanças pessoais, analisar hábitos de gastos e tomar decisões mais conscientes — sempre com foco em segurança, didática e prevenção contra alucinações.
 
-> [!TIP]
-> Na pasta [`examples/`](./examples/) você encontra referências de implementação para cada etapa deste desafio.
+> Projeto desenvolvido como solução para o desafio de criação de Agente Financeiro Inteligente da DIO.
 
 ---
 
-## O Que Você Deve Entregar
+## 🎯 Objetivos e Diferenciais
 
-### 1. Documentação do Agente
-
-Defina **o que** seu agente faz e **como** ele funciona:
-
-- **Caso de Uso:** Qual problema financeiro ele resolve? (ex: consultoria de investimentos, planejamento de metas, alertas de gastos)
-- **Persona e Tom de Voz:** Como o agente se comporta e se comunica?
-- **Arquitetura:** Fluxo de dados e integração com a base de conhecimento
-- **Segurança:** Como evitar alucinações e garantir respostas confiáveis?
-
-📄 **Template:** [`docs/01-documentacao-agente.md`](./docs/01-documentacao-agente.md)
+* **Educação Consultiva:** Explica conceitos financeiros de forma clara, acessível e sem jargões desnecessários, sem fazer recomendações diretas de compra/venda de ativos.
+* **Personalização Baseada em Dados:** Utiliza histórico de transações, perfil do investidor e catálogo de produtos financeiros para contextualizar as orientações.
+* **Segurança e Anti-Alucinação (Guardrails):** Implementação de regras rígidas de escopo e validação de contexto para garantir respostas confiáveis e alinhadas às boas práticas do setor financeiro.
+* **Resiliência:** Arquitetura preparada para operar com integração a modelos de linguagem (LLMs) e mecanismo de *fallback* para garantir disponibilidade.
 
 ---
 
-### 2. Base de Conhecimento
+## 📂 Estrutura do Repositório
 
-Utilize os **dados mockados** disponíveis na pasta [`data/`](./data/) para alimentar seu agente:
-
-| Arquivo | Formato | Descrição |
-|---------|---------|-----------|
-| `transacoes.csv` | CSV | Histórico de transações do cliente |
-| `historico_atendimento.csv` | CSV | Histórico de atendimentos anteriores |
-| `perfil_investidor.json` | JSON | Perfil e preferências do cliente |
-| `produtos_financeiros.json` | JSON | Produtos e serviços disponíveis |
-
-Você pode adaptar ou expandir esses dados conforme seu caso de uso.
-
-📄 **Template:** [`docs/02-base-conhecimento.md`](./docs/02-base-conhecimento.md)
-
----
-
-### 3. Prompts do Agente
-
-Documente os prompts que definem o comportamento do seu agente:
-
-- **System Prompt:** Instruções gerais de comportamento e restrições
-- **Exemplos de Interação:** Cenários de uso com entrada e saída esperada
-- **Tratamento de Edge Cases:** Como o agente lida com situações limite
-
-📄 **Template:** [`docs/03-prompts.md`](./docs/03-prompts.md)
-
----
-
-### 4. Aplicação Funcional
-
-Desenvolva um **protótipo funcional** do seu agente:
-
-- Chatbot interativo (sugestão: Streamlit, Gradio ou similar)
-- Integração com LLM (via API ou modelo local)
-- Conexão com a base de conhecimento
-
-📁 **Pasta:** [`src/`](./src/)
-
----
-
-### 5. Avaliação e Métricas
-
-Descreva como você avalia a qualidade do seu agente:
-
-**Métricas Sugeridas:**
-- Precisão/assertividade das respostas
-- Taxa de respostas seguras (sem alucinações)
-- Coerência com o perfil do cliente
-
-📄 **Template:** [`docs/04-metricas.md`](./docs/04-metricas.md)
-
----
-
-### 6. Pitch
-
-Grave um **pitch de 3 minutos** (estilo elevador) apresentando:
-
-- Qual problema seu agente resolve?
-- Como ele funciona na prática?
-- Por que essa solução é inovadora?
-
-📄 **Template:** [`docs/05-pitch.md`](./docs/05-pitch.md)
-
----
-
-## Ferramentas Sugeridas
-
-Todas as ferramentas abaixo possuem versões gratuitas:
-
-| Categoria | Ferramentas |
-|-----------|-------------|
-| **LLMs** | [ChatGPT](https://chat.openai.com/), [Copilot](https://copilot.microsoft.com/), [Gemini](https://gemini.google.com/), [Claude](https://claude.ai/), [Ollama](https://ollama.ai/) |
-| **Desenvolvimento** | [Streamlit](https://streamlit.io/), [Gradio](https://www.gradio.app/), [Google Colab](https://colab.research.google.com/) |
-| **Orquestração** | [LangChain](https://www.langchain.com/), [LangFlow](https://www.langflow.org/), [CrewAI](https://www.crewai.com/) |
-| **Diagramas** | [Mermaid](https://mermaid.js.org/), [Draw.io](https://app.diagrams.net/), [Excalidraw](https://excalidraw.com/) |
-
----
-
-## Estrutura do Repositório
-
-```
-📁 lab-agente-financeiro/
+```text
+dio-lab-bia-do-futuro/
 │
-├── 📄 README.md
+├── 📁 dados/                         # Base de conhecimento e dados simulados
+│   ├── historico_atendimento.csv     # Histórico de interações anteriores
+│   ├── perfil_investidor.json        # Perfil, objetivos e preferências do cliente
+│   ├── produtos_financeiros.json     # Catálogo de produtos e serviços de referência
+│   └── transacoes.csv                # Histórico de movimentações financeiras
 │
-├── 📁 data/                          # Dados mockados para o agente
-│   ├── historico_atendimento.csv     # Histórico de atendimentos (CSV)
-│   ├── perfil_investidor.json        # Perfil do cliente (JSON)
-│   ├── produtos_financeiros.json     # Produtos disponíveis (JSON)
-│   └── transacoes.csv                # Histórico de transações (CSV)
+├── 📁 docs/                          # Documentação completa do projeto
+│   ├── 01-documentacao-agente.md     # Caso de uso, persona, arquitetura e guardrails
+│   ├── 02-base-conhecimento.md       # Estruturação e estratégia de uso dos dados
+│   ├── 03-prompts.md                 # Engenharia de prompts (System Prompt e Few-Shot)
+│   ├── 04-metricas.md                # Critérios de avaliação, assertividade e segurança
+│   └── 05-pitch.md                   # Roteiro de apresentação da solução
 │
-├── 📁 docs/                          # Documentação do projeto
-│   ├── 01-documentacao-agente.md     # Caso de uso e arquitetura
-│   ├── 02-base-conhecimento.md       # Estratégia de dados
-│   ├── 03-prompts.md                 # Engenharia de prompts
-│   ├── 04-metricas.md                # Avaliação e métricas
-│   └── 05-pitch.md                   # Roteiro do pitch
+├── 📁 src/                           # Código-fonte da aplicação
+│   └── ...                           # Módulos do agente, guardrails, RAG/dados e interface
 │
-├── 📁 src/                           # Código da aplicação
-│   └── app.py                        # (exemplo de estrutura)
-│
-├── 📁 assets/                        # Imagens e diagramas
-│   └── ...
-│
-└── 📁 examples/                      # Referências e exemplos
-    └── README.md
+├── 📁 ativos/                        # Recursos visuais e diagramas de apoio
+└── 📄 README.md                      # Documentação principal do repositório
+
 ```
 
 ---
 
-## Dicas Finais
+## 🛠️ Tecnologias Utilizadas
 
-1. **Comece pelo prompt:** Um bom system prompt é a base de um agente eficaz
-2. **Use os dados mockados:** Eles garantem consistência e evitam problemas com dados sensíveis
-3. **Foque na segurança:** No setor financeiro, evitar alucinações é crítico
-4. **Teste cenários reais:** Simule perguntas que um cliente faria de verdade
-5. **Seja direto no pitch:** 3 minutos passam rápido, vá ao ponto
+* **Linguagem:** Python 3.x
+* **IA Generativa & Prompts:** Engenharia de Prompt estruturada (*System Instructions*, *Few-Shot Prompting* e *Guardrails*)
+* **Manipulação de Dados:** CSV e JSON para injeção de contexto financeiro
+* **Interface & Execução:** Aplicação modular em Python (veja instruções detalhadas em `src/README.md`)
+
+---
+
+## 🚀 Como Executar o Projeto
+
+1. **Clone o repositório:**
+```bash
+git clone [https://github.com/mateusfreitas9887-arch/dio-lab-bia-do-futuro.git](https://github.com/mateusfreitas9887-arch/dio-lab-bia-do-futuro.git)
+cd dio-lab-bia-do-futuro
+
+```
+
+
+2. **Configure o ambiente e instale as dependências:**
+```bash
+python -m venv venv
+source venv/bin/activate  # No Windows: venv\Scripts\activate
+pip install -r src/requirements.txt
+
+```
+
+
+*(Caso utilize variáveis de ambiente para chaves de API, configure seu arquivo `.env` conforme indicado na pasta `src/`).*
+3. **Execute a aplicação:**
+Consulte o guia específico dentro da pasta `src/` para iniciar a interface do assistente.
+
+---
+
+## 📖 Documentação Detalhada
+
+Para explorar as decisões técnicas e de negócio por trás do **Edu**, acesse os documentos na pasta `docs/`:
+
+1. **Documentação do Agente:** Definição da persona "Edu", tom de voz, fluxo de arquitetura e regras de segurança.
+2. **Base de Conhecimento:** Como os dados em `dados/` são lidos e interpretados pelo agente.
+3. **Engenharia de Prompts:** Estrutura do prompt de sistema, exemplos de interação e tratamento de *edge cases*.
+4. **Avaliação e Métricas:** Indicadores de qualidade, coerência com o perfil e taxa de respostas seguras.
+5. **Pitch do Projeto:** Apresentação executiva do problema, solução e impacto.
+
+---
+
+## 👤 Autor
+
+Desenvolvido por **Mateus Freitas** — [GitHub](https://github.com/mateusfreitas9887-arch)
+
+```
+
+### Pequenos ajustes que vale conferir antes de salvar:
+* **Nomes das pastas:** Notei no seu repositório que as pastas foram traduzidas/adaptadas para `dados/` e `ativos/` (enquanto o template original citava `data/` e `assets/`). O README acima já está alinhado com os nomes reais das pastas do seu repo (`dados/`, `docs/`, `src/`, `ativos/`).
+* **Comando de execução:** Na seção *Como Executar o Projeto*, deixei genérico apontando para `src/requirements.txt` e para o README interno da pasta `src/` (que você atualizou recentemente). Se quiser, pode colocar exatamente o comando `streamlit run src/app.py` ou `python src/main.py` conforme o nome do seu arquivo principal.
+
+<ElicitationsGroup message="Para deixar seu repositório ainda mais completo:">
+  <Elicitation label="Gerar uma descrição curta e tags (Topics) para o GitHub" query="Crie uma descrição curta (About) e sugestões de topics/tags para eu colocar na barra lateral do meu repositório dio-lab-bia-do-futuro no GitHub."/>
+  <Elicitation label="Revisar o comando exato de execução na seção Como Executar" query="Adapte a seção Como Executar do README usando exatamente o comando principal da minha aplicação em Python/Streamlit."/>
+</ElicitationsGroup>
+
+```
