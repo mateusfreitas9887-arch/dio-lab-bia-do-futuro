@@ -28,9 +28,12 @@ pip install streamlit pandas requests
 # 2. Garantir que  Ollamma está rodando
 ollama serve
 
-# 3. Rodar a aplicação
+# 3. Garantir que o modelo configurado no código está baixado no Ollama
+ollama pull gpt-oss:20b
+
+# 4. Rodar a aplicação
 streamlit run .\src\app.py
 
-# 4 Para Roda o Programa sem Precisa Baixa Novamente o ollama run gpt-oss:20b
+# 5. Para Roda o Programa sem Precisa Baixa Novamente o ollama run gpt-oss:20b
 py -m streamlit run src\app.py
 ```
