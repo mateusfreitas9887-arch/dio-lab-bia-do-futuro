@@ -39,7 +39,7 @@
 - [x] Problema claramente definido
 - [x] Solução demonstrada na prática
 - [x] Diferencial explicado
-- [ ] Áudio e vídeo com boa qualidade
+- [x] Áudio e vídeo com boa qualidade
 
 ---
 
@@ -47,4 +47,4 @@
 
 > Cole aqui o link do seu pitch (YouTube, Loom, Google Drive, etc.)
 
-[Link do vídeo]
+(https://1drv.ms/v/c/5af5501646db0423/IQAOvsyFkWkGTaLF3Ko4cYPRAeEl5m26djX-otuUNrZkdRM?e=OTmFfa)
