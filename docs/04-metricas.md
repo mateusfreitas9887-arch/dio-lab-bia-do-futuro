@@ -67,6 +67,10 @@ Use com os participantes do teste:
 Após os testes, registre suas conclusões:
 
 **O que funcionou bem:**
-- [Liste aqui]
+<img width="1920" height="1080" alt="Captura de Tela (14)" src="https://github.com/user-attachments/assets/44b78592-98d4-4b55-b5dc-e979fe6ed996" />
+<img width="1920" height="1080" alt="Captura de Tela (15)" src="https://github.com/user-attachments/assets/2efbe9f3-f396-42f7-b443-5102c84eb464" />
+<img width="1920" height="1080" alt="Captura de Tela (16)" src="https://github.com/user-attachments/assets/47853532-2615-4fc5-82a5-6e5995766b3d" />
+<img width="1920" height="1080" alt="Captura de Tela (17)" src="https://github.com/user-attachments/assets/759c3b6b-dbf0-4da0-ae31-293eb006a430" />
+
 
 ---
