@@ -10,6 +10,9 @@ ollama pull gpt-oss:20b
 
 # 3. Testar se funciona
 ollama run gpt-oss:20b "Olá!"
+
+# 4. Aonde conseguir o gpt-oss:20b
+https://huggingface.co/openai/gpt-oss-20b
 ```
 
 ## Código Completo 
