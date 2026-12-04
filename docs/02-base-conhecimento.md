@@ -27,7 +27,7 @@
 
 > Você modificou ou expandiu os dados mockados? Descreva aqui.
 
-[Sua descrição aqui]
+Foram utilizados os dados simulados padrão da base de conhecimento (cliente João Silva, perfil moderado, com foco na construção da reserva de emergência), mantendo a estrutura original em CSV e JSON para integração direta com o agente.
 
 ---
 
@@ -39,13 +39,40 @@
 Existem duas possibilidades, injetar os dados diretamente no prompt (Ctrl + C, Ctrl + V) ou carregar os arquivos via código, como no exemplo abaixo:
 
 ```python
-import pandas as pd
 import json
+from pathlib import Path
+import pandas as pd
+import streamlit as st
 
-perfil = json.load(open('./data/perfil_investidor.json'))
-transacoes = pd.read_csv('./data/transacoes.csv')
-historico = pd.read_csv('./data/historico_atendimento.csv')
-produtos = json.load(open('./data/produtos_financeiros.json'))
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / "data"
+
+
+@st.cache_data
+def carregar_contexto() -> str:
+    with open(DATA_DIR / "perfil_investidor.json", encoding="utf-8") as f:
+        perfil = json.load(f)
+
+    transacoes = pd.read_csv(DATA_DIR / "transacoes.csv", encoding="utf-8")
+    historico = pd.read_csv(DATA_DIR / "historico_atendimento.csv", encoding="utf-8")
+
+    with open(DATA_DIR / "produtos_financeiros.json", encoding="utf-8") as f:
+        produtos = json.load(f)
+
+    return f"""
+CLIENTE: {perfil.get('nome', 'Cliente')}, {perfil.get('idade', '?')} anos, perfil {perfil.get('perfil_investidor', 'não informado')}
+OBJETIVO: {perfil.get('objetivo_principal', 'não informado')}
+PATRIMONIO: R$ {perfil.get('patrimonio_total', 0)} | RESERVA: R$ {perfil.get('reserva_emergencia_atual', 0)}
+
+TRANSACOES RECENTES:
+{transacoes.to_string(index=False)}
+
+ATENDIMENTOS ANTERIORES:
+{historico.to_string(index=False)}
+
+PRODUTOS DISPONIVEIS:
+{json.dumps(produtos, indent=2, ensure_ascii=False)}
+""".strip()
 ```
 
 ### Como os dados são usados no prompt?
@@ -54,7 +81,8 @@ produtos = json.load(open('./data/produtos_financeiros.json'))
 Para simplificar, podemos simplesmente "injetar" os dados em nosso prompt, garantindo que o Agente tenha o melhor contexto possível. Lembrando que, em soluções mais robustas, o ideal é que essas informações sejam carregadas dinamicamente para que possamos ganhar flexibilidade.
 
 ```text
-DADOS CLIENTE E PERFIL(vdata/perfil_investidor.json):
+DADOS CLIENTE E PERFIL(data/perfil_investidor.json):
+
 {
   "nome": "João Silva",
   "idade": 32,
@@ -91,19 +119,9 @@ data,descricao,categoria,valor,tipo
 2025-10-12,Uber,transporte,45.00,saida
 2025-10-15,Conta de Luz,moradia,180.00,saida
 2025-10-20,Academia,saude,99.00,saida
-2025-10-25,Combustível,transporte,250.00,saidadata,descricao,categoria,valor,tipo
-2025-10-01,Salário,receita,5000.00,entrada
-2025-10-02,Aluguel,moradia,1200.00,saida
-2025-10-03,Supermercado,alimentacao,450.00,saida
-2025-10-05,Netflix,lazer,55.90,saida
-2025-10-07,Farmácia,saude,89.00,saida
-2025-10-10,Restaurante,alimentacao,120.00,saida
-2025-10-12,Uber,transporte,45.00,saida
-2025-10-15,Conta de Luz,moradia,180.00,saida
-2025-10-20,Academia,saude,99.00,saida
 2025-10-25,Combustível,transporte,250.00,saida
 
-HISTORICO DE ATENDIMENTETO DO CLIENTE(data/historico_atendimento.csv):
+HISTORICO DE ATENDIMENTO DO CLIENTE(data/historico_atendimento.csv):
 
 data,canal,tema,resumo,resolvido
 2025-09-15,chat,CDB,Cliente perguntou sobre rentabilidade e prazos,sim
